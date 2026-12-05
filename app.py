@@ -103,7 +103,12 @@ html, body { margin:0; padding:0; height:100%; background:var(--bg); color:var(-
 }
 
 .err-word {
-    text-decoration: underline wavy var(--err-text);
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--err-text);
+    -webkit-text-decoration-line: underline;
+    -webkit-text-decoration-style: wavy;
+    -webkit-text-decoration-color: var(--err-text);
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
     cursor: pointer;
@@ -127,6 +132,7 @@ html, body { margin:0; padding:0; height:100%; background:var(--bg); color:var(-
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid var(--border);
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     min-width: 180px;
 }
