@@ -28,6 +28,9 @@ jobs:
       contents: write
     env:
       SPELLCHECKER_LANGUAGES: ${{ github.event.inputs.languages || 'zu xh nd sw' }}
+    defaults:
+      run:
+        working-directory: Spellcheckers
     steps:
       - uses: actions/checkout@v4
 
@@ -53,10 +56,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}
-          path: ${{ matrix.asset }}
+          path: Spellcheckers/${{ matrix.asset }}
 
       - name: Attach to the release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ matrix.asset }}
+          files: Spellcheckers/${{ matrix.asset }}
