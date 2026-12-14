@@ -70,4 +70,4 @@ else:
     )
     coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=True, name=APP_NAME)
     app = BUNDLE(coll, name=f"{APP_NAME}.app", icon=None,
-                 bundle_identifier="za.ac.sun.cs.spellchecker")
+                 bundle_identifier="org.kebona.spellchecker")
